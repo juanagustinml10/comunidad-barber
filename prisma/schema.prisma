@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Para desarrollo local se usa SQLite (persistencia real, sin instalar nada).
+// Para producción en PostgreSQL: cambiar provider a "postgresql" y ajustar DATABASE_URL.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Inscription {
+  id              String   @id @default(uuid())
+  name            String
+  dni             String   @unique
+  age             Int
+  whatsapp        String
+  email           String   @unique
+  city            String
+  barberShopName  String?
+  experienceLevel String   @default("BEGINNER")
+  status          String   @default("PENDING")
+  registeredAt    DateTime @default(now())
+
+  eventId String?
+  event   Event?  @relation(fields: [eventId], references: [id])
+
+  @@index([status])
+  @@index([registeredAt])
+}
+
+model Professional {
+  id          String   @id @default(uuid())
+  name        String
+  specialty   String
+  bio         String?
+  imageUrl    String?
+  socialMedia String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EventSchedule {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  startTime   DateTime
+  endTime     DateTime
+  dayOfWeek   Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  eventId String?
+  event   Event?  @relation(fields: [eventId], references: [id])
+}
+
+model Event {
+  id           String   @id @default(uuid())
+  name         String
+  slug         String   @unique
+  description  String
+  heroImageUrl String?
+  startDate    DateTime
+  endDate      DateTime?
+  location     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  schedules    EventSchedule[]
+  inscriptions Inscription[]
+}

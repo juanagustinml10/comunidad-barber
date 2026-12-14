@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+build
+.env
+.env.local
+*.log
+prisma/*.db
+prisma/*.db-journal
+.DS_Store
+
+# Agent/tooling dirs
+.agents/
+.claude/
+.cursor/
+.devin/
+
+# TS build info
+tsconfig.tsbuildinfo
