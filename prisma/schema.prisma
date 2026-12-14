@@ -2,10 +2,10 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// Para desarrollo local se usa SQLite (persistencia real, sin instalar nada).
-// Para producción en PostgreSQL: cambiar provider a "postgresql" y ajustar DATABASE_URL.
+// Produccion: PostgreSQL (Neon).
+// Para desarrollo local: provider = "sqlite" y DATABASE_URL = "file:./dev.db".
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
