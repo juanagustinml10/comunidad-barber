@@ -32,9 +32,12 @@ export const EVENT = {
    */
   capacity: 200,
 
-  email: 'info@jornadabarbieria.com',
-  whatsapp: '5491123456789',
-  whatsappLabel: '+54 9 11 2345-6789',
-  instagram: 'https://instagram.com/jornadabarbieria',
-  instagramHandle: '@jornadabarbieria',
+  whatsapp: '5493865587302',
+  whatsappLabel: '+54 9 3865 587302',
+  instagram: 'https://instagram.com/alexis_barberr06',
+  instagramHandle: '@alexis_barberr06',
+
+  // Datos del organizador y la localidad.
+  organizer: 'Alexis Campos',
+  location: 'Aguilares, Tucumán',
 } as const

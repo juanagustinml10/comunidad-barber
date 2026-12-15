@@ -8,6 +8,7 @@ const links = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#sobre', label: 'El encuentro' },
   { href: '#experiencia', label: 'La experiencia' },
+  { href: '#consulta', label: 'Mi inscripción' },
   { href: '#contacto', label: 'Contacto' },
 ]
 

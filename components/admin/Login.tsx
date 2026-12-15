@@ -47,37 +47,30 @@ export default function Login() {
 
   return (
     <main className="min-h-screen bg-ink lg:grid lg:grid-cols-2">
-      <aside className="relative hidden overflow-hidden lg:flex">
-        <img
-          src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=80"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/45 to-ink" />
-        <div className="relative z-10 flex h-full w-full flex-col justify-between p-10 xl:p-14">
-          <a href="/" className="group flex w-fit items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brass/40 bg-brass/10 text-brass">
-              <Icon name="scissors" className="h-4 w-4" />
-            </span>
-            <span className="font-display text-xl uppercase leading-none tracking-[0.12em] text-bone">
-              {EVENT.shortName}
-            </span>
-          </a>
+      <aside className="relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-between bg-[radial-gradient(ellipse_at_top_left,rgba(196,163,90,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(196,163,90,0.10),transparent_50%),linear-gradient(180deg,#0a0a0a_0%,#111111_100%)] p-10 xl:p-14">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")" }} />
+        <a href="/" className="relative z-10 group flex w-fit items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brass/40 bg-brass/10 text-brass">
+            <Icon name="scissors" className="h-4 w-4" />
+          </span>
+          <span className="font-display text-xl uppercase leading-none tracking-[0.12em] text-bone">
+            {EVENT.shortName}
+          </span>
+        </a>
 
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brass">
-              Panel administrativo
-            </p>
-            <p className="mt-4 font-display text-4xl uppercase leading-[0.92] tracking-[0.01em] text-bone xl:text-5xl">
-              Todo el encuentro,
-              <br />
-              en un solo lugar.
-            </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-bone/60">
-              Gestioná las inscripciones, confirmá participantes y seguí el
-              crecimiento de la jornada.
-            </p>
-          </div>
+        <div className="relative z-10">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brass">
+            Panel administrativo
+          </p>
+          <p className="mt-4 font-display text-4xl uppercase leading-[0.92] tracking-[0.01em] text-bone xl:text-5xl">
+            Todo el encuentro,
+            <br />
+            en un solo lugar.
+          </p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-bone/60">
+            Gestioná las inscripciones, confirmá participantes y seguí el
+            crecimiento de la jornada.
+          </p>
         </div>
       </aside>
 

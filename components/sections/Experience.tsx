@@ -33,7 +33,7 @@ export default function Experience() {
   return (
     <section
       id="experiencia"
-      className="scroll-mt-20 border-b border-line bg-carbon py-14 sm:py-24"
+      className="scroll-mt-20 border-b border-line bg-ink py-14 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -67,7 +67,7 @@ export default function Experience() {
         <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4">
           {topics.map((topic, index) => (
             <Reveal key={topic.title} delay={index * 90}>
-              <article className="flex h-full flex-col rounded-2xl border border-line bg-ink p-5 transition-colors hover:border-brass/40 sm:p-6">
+              <article className="flex h-full flex-col rounded-2xl border border-line bg-carbon p-5 transition-colors hover:border-brass/40 sm:p-6">
                 <div className="flex items-start justify-between gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brass/30 bg-brass/5 text-brass">
                     <Icon name={topic.icon} className="h-5 w-5" />

@@ -65,8 +65,7 @@ export default function Layout({ children, title }: LayoutProps) {
               <div>
                 <h4 className="text-bold text-white mb-4">Contacto</h4>
                 <ul className="space-y-2">
-                  <li><a href="mailto:info@jornadabarbieria.com" className="text-gray-400 hover:text-white transition-colors">Email</a></li>
-                  <li><a href="https://wa.me/5491123456789" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">WhatsApp</a></li>
+                  <li><a href="https://wa.me/5493865587302" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">WhatsApp</a></li>
                 </ul>
               </div>
             </div>

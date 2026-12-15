@@ -109,49 +109,60 @@ export default function Inscription() {
   }
 
   const inputClass = (field: keyof FormState) =>
-    `min-h-[52px] w-full rounded-lg border bg-ink px-4 py-3 text-base text-bone placeholder:text-white/25 transition-colors focus:outline-none focus:ring-1 ${
+    `min-h-[52px] w-full rounded-lg border bg-bone/40 px-4 py-3 text-base text-ink placeholder:text-ink/30 transition-colors focus:outline-none focus:ring-1 ${
       errors[field]
-        ? 'border-[#a85450] focus:border-[#c9706b] focus:ring-[#c9706b]/30'
-        : 'border-line focus:border-brass focus:ring-brass/30'
+        ? 'border-[#b84a45] focus:border-[#a83e39] focus:ring-[#b84a45]/20'
+        : 'border-[#d8d2c6] focus:border-brass focus:ring-brass/30'
     }`
 
   const labelClass =
-    'mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted'
+    'mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/60'
 
   return (
     <section
       id="inscripciones"
-      className="scroll-mt-20 border-b border-line bg-ink py-14 sm:py-24"
+      className="scroll-mt-20 border-b border-[#d8d2c6] bg-bone py-14 text-ink sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal>
-              <SectionLabel index="03">Inscripciones</SectionLabel>
+              <SectionLabel index="03" tone="light">Inscripciones</SectionLabel>
               <h2 className="mt-6 font-display text-[clamp(2.6rem,7vw,4.6rem)] uppercase leading-[0.92] tracking-[0.01em]">
                 Quiero
                 <br />
                 <span className="text-brass">ser parte</span>
               </h2>
-              <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-muted sm:text-base">
+              <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-ink/70 sm:text-base">
                 Completá tus datos y te contactamos con las novedades del
                 encuentro.
               </p>
             </Reveal>
 
             <Reveal delay={120}>
-              <p className="mt-6 text-sm leading-relaxed text-muted">
+              <p className="mt-6 text-sm leading-relaxed text-ink/70 sm:text-base">
                 ¿Dudas antes de anotarte?
               </p>
               <a
                 href={`https://wa.me/${EVENT.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-brass underline-offset-4 hover:underline"
+                className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#8a6a2f] underline-offset-4 hover:underline"
               >
                 Escribinos por WhatsApp
                 <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
               </a>
+
+              <div className="mt-8 border-t border-[#d8d2c6] pt-5">
+                <p className="text-sm text-ink/70">¿Ya te inscribiste?</p>
+                <a
+                  href="#consulta"
+                  className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:text-brass"
+                >
+                  Consultar mi inscripción
+                  <Icon name="arrow-right" className="h-4 w-4" />
+                </a>
+              </div>
             </Reveal>
           </div>
 
@@ -160,28 +171,28 @@ export default function Inscription() {
             className="scroll-mt-24 lg:col-span-7"
           >
             <Reveal delay={80}>
-              <div className="rounded-2xl border border-line bg-carbon p-5 sm:p-7 lg:p-8">
+              <div className="rounded-2xl border border-[#d8d2c6] bg-white p-5 sm:p-7 lg:p-8">
                 {success ? (
                   <div className="flex min-h-[420px] flex-col items-center justify-center py-6 text-center">
                     <span className="flex h-16 w-16 items-center justify-center rounded-full border border-brass/40 bg-brass/10 text-brass">
                       <Icon name="check" className="h-7 w-7" />
                     </span>
-                    <h3 className="mt-6 font-display text-4xl uppercase leading-none tracking-[0.02em] text-bone">
+                    <h3 className="mt-6 font-display text-4xl uppercase leading-none tracking-[0.02em] text-ink">
                       ¡Ya sos parte!
                     </h3>
-                    <p className="mt-3 text-[15px] text-bone/80">
+                    <p className="mt-3 text-[15px] text-ink/75">
                       Gracias, {success.name}. Tu lugar quedó registrado.
                     </p>
-                    <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                    <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink/65">
                       Guardá tu número de inscripción. Te vamos a contactar con
                       las novedades del encuentro.
                     </p>
-                    <p className="mt-5 rounded-lg border border-line bg-ink px-4 py-2.5 font-mono text-sm tracking-[0.2em] text-brass">
+                    <p className="mt-5 rounded-lg border border-[#d8d2c6] bg-bone px-4 py-2.5 font-mono text-sm tracking-[0.2em] text-[#8a6a2f]">
                       {success.id.slice(0, 8).toUpperCase()}
                     </p>
                     <button
                       onClick={() => setSuccess(null)}
-                      className="mt-7 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-bone/25 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:border-brass hover:text-brass"
+                      className="mt-7 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink/25 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-brass hover:text-brass"
                     >
                       Anotar a otra persona
                     </button>
@@ -191,7 +202,7 @@ export default function Inscription() {
                     {serverError && (
                       <div
                         role="alert"
-                        className="rounded-lg border border-[#a85450]/50 bg-[#a85450]/10 p-4 text-sm text-[#e6a19c]"
+                        className="rounded-lg border border-[#a85450]/50 bg-[#a85450]/10 p-4 text-sm text-[#b84a45]"
                       >
                         {serverError}
                       </div>
@@ -199,7 +210,7 @@ export default function Inscription() {
 
                     <div>
                       <label htmlFor="name" className={labelClass}>
-                        Nombre y apellido <span className="text-brass">*</span>
+                        Nombre y apellido <span className="text-[#8a6a2f]">*</span>
                       </label>
                       <input
                         id="name"
@@ -216,7 +227,7 @@ export default function Inscription() {
                       {errors.name && (
                         <p
                           id="name-error"
-                          className="mt-1.5 text-xs text-[#e6a19c]"
+                          className="mt-1.5 text-xs text-[#b84a45]"
                         >
                           {errors.name}
                         </p>
@@ -226,7 +237,7 @@ export default function Inscription() {
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label htmlFor="dni" className={labelClass}>
-                          DNI <span className="text-brass">*</span>
+                          DNI <span className="text-[#8a6a2f]">*</span>
                         </label>
                         <input
                           id="dni"
@@ -243,7 +254,7 @@ export default function Inscription() {
                         {errors.dni && (
                           <p
                             id="dni-error"
-                            className="mt-1.5 text-xs text-[#e6a19c]"
+                            className="mt-1.5 text-xs text-[#b84a45]"
                           >
                             {errors.dni}
                           </p>
@@ -252,7 +263,7 @@ export default function Inscription() {
 
                       <div>
                         <label htmlFor="age" className={labelClass}>
-                          Edad <span className="text-brass">*</span>
+                          Edad <span className="text-[#8a6a2f]">*</span>
                         </label>
                         <input
                           id="age"
@@ -271,7 +282,7 @@ export default function Inscription() {
                         {errors.age && (
                           <p
                             id="age-error"
-                            className="mt-1.5 text-xs text-[#e6a19c]"
+                            className="mt-1.5 text-xs text-[#b84a45]"
                           >
                             {errors.age}
                           </p>
@@ -281,7 +292,7 @@ export default function Inscription() {
 
                     <div>
                       <label htmlFor="whatsapp" className={labelClass}>
-                        WhatsApp <span className="text-brass">*</span>
+                        WhatsApp <span className="text-[#8a6a2f]">*</span>
                       </label>
                       <input
                         id="whatsapp"
@@ -301,14 +312,14 @@ export default function Inscription() {
                       {errors.whatsapp ? (
                         <p
                           id="whatsapp-error"
-                          className="mt-1.5 text-xs text-[#e6a19c]"
+                          className="mt-1.5 text-xs text-[#b84a45]"
                         >
                           {errors.whatsapp}
                         </p>
                       ) : (
                         <p
                           id="whatsapp-hint"
-                          className="mt-1.5 text-xs text-muted"
+                          className="mt-1.5 text-xs text-ink/55"
                         >
                           Incluí el código de país y área. Ejemplo:
                           5491123456789.
@@ -318,7 +329,7 @@ export default function Inscription() {
 
                     <div>
                       <label htmlFor="email" className={labelClass}>
-                        Correo electrónico <span className="text-brass">*</span>
+                        Correo electrónico <span className="text-[#8a6a2f]">*</span>
                       </label>
                       <input
                         id="email"
@@ -337,7 +348,7 @@ export default function Inscription() {
                       {errors.email && (
                         <p
                           id="email-error"
-                          className="mt-1.5 text-xs text-[#e6a19c]"
+                          className="mt-1.5 text-xs text-[#b84a45]"
                         >
                           {errors.email}
                         </p>
@@ -348,7 +359,7 @@ export default function Inscription() {
                       <div>
                         <label htmlFor="city" className={labelClass}>
                           Ciudad o localidad{' '}
-                          <span className="text-brass">*</span>
+                          <span className="text-[#8a6a2f]">*</span>
                         </label>
                         <input
                           id="city"
@@ -367,7 +378,7 @@ export default function Inscription() {
                         {errors.city && (
                           <p
                             id="city-error"
-                            className="mt-1.5 text-xs text-[#e6a19c]"
+                            className="mt-1.5 text-xs text-[#b84a45]"
                           >
                             {errors.city}
                           </p>
@@ -377,7 +388,7 @@ export default function Inscription() {
                       <div>
                         <label htmlFor="barberShopName" className={labelClass}>
                           Barbería{' '}
-                          <span className="normal-case tracking-normal text-muted/70">
+                          <span className="normal-case tracking-normal text-ink/45">
                             (opcional)
                           </span>
                         </label>
@@ -396,7 +407,7 @@ export default function Inscription() {
                     <div>
                       <label htmlFor="experienceLevel" className={labelClass}>
                         Experiencia en barbería{' '}
-                        <span className="text-brass">*</span>
+                        <span className="text-[#8a6a2f]">*</span>
                       </label>
                       <select
                         id="experienceLevel"
@@ -426,7 +437,7 @@ export default function Inscription() {
                       )}
                     </button>
 
-                    <p className="text-center text-xs leading-relaxed text-muted">
+                    <p className="text-center text-xs leading-relaxed text-ink/55">
                       Al inscribirte aceptás que te contactemos por WhatsApp o
                       email con información del evento. Tus datos no se
                       comparten con terceros.

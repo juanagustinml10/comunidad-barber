@@ -14,7 +14,7 @@ export async function POST(request: Request) {
 
     if (!raw) {
       return NextResponse.json(
-        { error: 'Ingres? tu DNI o el correo electr?nico con el que te inscribiste.' },
+        { error: 'Ingresá tu DNI o el correo electrónico con el que te inscribiste.' },
         { status: 400 }
       )
     }
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       const email = normalize(raw)
       if (!EMAIL_REGEX.test(email)) {
         return NextResponse.json(
-          { error: 'Ingres? un correo electr?nico v?lido.' },
+          { error: 'Ingresá un correo electrónico válido.' },
           { status: 400 }
         )
       }
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       const dni = raw.replace(/[.\s-]/g, '')
       if (!/^\d{6,10}$/.test(dni)) {
         return NextResponse.json(
-          { error: 'Ingres? un DNI v?lido (6 a 10 n?meros) o un correo electr?nico.' },
+          { error: 'Ingresá un DNI válido (6 a 10 números) o un correo electrónico.' },
           { status: 400 }
         )
       }
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
 
     if (!inscription) {
       return NextResponse.json(
-        { error: 'No encontramos una inscripci?n con los datos ingresados.' },
+        { error: 'No encontramos una inscripción con los datos ingresados.' },
         { status: 404 }
       )
     }
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Error consulting inscription:', error)
     return NextResponse.json(
-      { error: 'No se pudo consultar la inscripci?n. Intent? de nuevo.' },
+      { error: 'No se pudo consultar la inscripción. Intentá de nuevo.' },
       { status: 500 }
     )
   }
