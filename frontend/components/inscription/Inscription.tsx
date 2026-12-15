@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { EVENT } from '../../lib/event'
+import { apiUrl } from '../../lib/api'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
 import SectionLabel from '../ui/SectionLabel'
@@ -74,7 +75,7 @@ export default function Inscription() {
     setLoading(true)
 
     try {
-      const response = await fetch('/api/inscripcion', {
+      const response = await fetch(apiUrl('/api/inscripcion'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

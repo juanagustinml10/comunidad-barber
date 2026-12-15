@@ -2,12 +2,21 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { Prisma } from '@prisma/client'
 import { db } from '../../../lib/db'
 import { ADMIN_COOKIE_NAME, verifyAdminToken } from '../../../lib/auth'
+import { corsHeaders, preflight } from '../../../lib/cors'
 
 const EXPERIENCE_LEVELS = ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] as const
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function isAdmin(request: NextRequest): boolean {
   return verifyAdminToken(request.cookies.get(ADMIN_COOKIE_NAME)?.value)
+}
+
+function publicJson(body: unknown, init: { status?: number } = {}) {
+  return NextResponse.json(body, { ...init, headers: corsHeaders })
+}
+
+export async function OPTIONS() {
+  return preflight()
 }
 
 export async function GET(request: NextRequest) {
@@ -33,7 +42,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => null)
     if (!body || typeof body !== 'object') {
-      return NextResponse.json({ error: 'Datos inválidos' }, { status: 400 })
+      return publicJson({ error: 'Datos inválidos' }, { status: 400 })
     }
 
     const name = String(body.name ?? '').trim()
@@ -46,49 +55,49 @@ export async function POST(request: Request) {
     const experienceLevel = String(body.experienceLevel ?? '').trim().toUpperCase()
 
     if (!name || !dni || !email || !whatsapp || !city || !body.age || !experienceLevel) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'Todos los campos obligatorios deben completarse' },
         { status: 400 }
       )
     }
 
     if (name.length < 3 || name.length > 120) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'Ingresá nombre y apellido válidos' },
         { status: 400 }
       )
     }
 
     if (!/^\d{6,10}$/.test(dni)) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'El DNI debe tener entre 6 y 10 números' },
         { status: 400 }
       )
     }
 
     if (!Number.isInteger(age) || age < 16 || age > 100) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'La edad debe estar entre 16 y 100 años' },
         { status: 400 }
       )
     }
 
     if (!/^\d{8,15}$/.test(whatsapp)) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'Ingresá un número de WhatsApp válido con código de área' },
         { status: 400 }
       )
     }
 
     if (!EMAIL_REGEX.test(email)) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'El correo electrónico no es válido' },
         { status: 400 }
       )
     }
 
     if (city.length < 2 || city.length > 120) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'Ingresá una ciudad o localidad válida' },
         { status: 400 }
       )
@@ -99,7 +108,7 @@ export async function POST(request: Request) {
         experienceLevel as (typeof EXPERIENCE_LEVELS)[number]
       )
     ) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'El nivel de experiencia no es válido' },
         { status: 400 }
       )
@@ -112,7 +121,7 @@ export async function POST(request: Request) {
 
     if (existing) {
       const field = existing.dni === dni ? 'DNI' : 'correo electrónico'
-      return NextResponse.json(
+      return publicJson(
         { error: `Ya existe una inscripción con este ${field}` },
         { status: 409 }
       )
@@ -132,7 +141,7 @@ export async function POST(request: Request) {
       },
     })
 
-    return NextResponse.json(
+    return publicJson(
       {
         message: 'Inscripción exitosa',
         inscription: {
@@ -149,14 +158,14 @@ export async function POST(request: Request) {
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === 'P2002'
     ) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'Ya existe una inscripción con este DNI o correo electrónico' },
         { status: 409 }
       )
     }
 
     console.error('Error creating inscription:', error)
-    return NextResponse.json(
+    return publicJson(
       { error: 'Error interno del servidor' },
       { status: 500 }
     )

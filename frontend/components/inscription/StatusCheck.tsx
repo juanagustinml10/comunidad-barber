@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { apiUrl } from '../../lib/api'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
 import SectionLabel from '../ui/SectionLabel'
@@ -82,7 +83,7 @@ export default function StatusCheck() {
     setSearched(false)
 
     try {
-      const response = await fetch('/api/inscripcion/consulta', {
+      const response = await fetch(apiUrl('/api/inscripcion/consulta'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ dniOrEmail: value }),

@@ -1,4 +1,5 @@
 import { EVENT } from '../../lib/event'
+import { API_URL } from '../../lib/api'
 import Icon from '../ui/Icon'
 
 const links = [
@@ -85,7 +86,7 @@ export default function Footer() {
             © {year} {EVENT.shortName}. Todos los derechos reservados.
           </p>
           <a
-            href="/admin"
+            href={`${API_URL}/admin`}
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-brass/40 bg-brass/5 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brass transition-colors hover:border-brass hover:bg-brass hover:text-ink sm:-my-3 sm:w-auto"
           >
             Acceso organizadores

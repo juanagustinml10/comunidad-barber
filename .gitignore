@@ -1,20 +1,37 @@
+# Dependencies and build output
 node_modules
 .next
 out
 build
+*.tsbuildinfo
+
+# Local environment and secrets
 .env
-.env.local
+.env.*
+!.env.example
+frontend/.env*
+!frontend/.env.example
+backend/.env*
+!backend/.env.example
+.dev.vars
+.vercel
+.wrangler
+
+# Logs and OS files
 *.log
+.DS_Store
+
+# Local databases and local-only Prisma schema
+*.db
+*.db-journal
 prisma/*.db
 prisma/*.db-journal
-.DS_Store
+backend/prisma/*.db
+backend/prisma/*.db-journal
+backend/prisma/schema.sqlite.prisma
 
 # Agent/tooling dirs
 .agents/
 .claude/
 .cursor/
 .devin/
-
-# TS build info
-tsconfig.tsbuildinfo
-.vercel

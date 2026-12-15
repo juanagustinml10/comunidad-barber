@@ -1,10 +1,19 @@
 import { NextResponse } from 'next/server'
 import { db } from '../../../../lib/db'
+import { corsHeaders, preflight } from '../../../../lib/cors'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function normalize(value: string) {
   return value.trim().toLowerCase()
+}
+
+function publicJson(body: unknown, init: { status?: number } = {}) {
+  return NextResponse.json(body, { ...init, headers: corsHeaders })
+}
+
+export async function OPTIONS() {
+  return preflight()
 }
 
 export async function POST(request: Request) {
@@ -13,7 +22,7 @@ export async function POST(request: Request) {
     const raw = String((body as { dniOrEmail?: unknown } | null)?.dniOrEmail ?? '').trim()
 
     if (!raw) {
-      return NextResponse.json(
+      return publicJson(
         { error: 'Ingresá tu DNI o el correo electrónico con el que te inscribiste.' },
         { status: 400 }
       )
@@ -25,7 +34,7 @@ export async function POST(request: Request) {
     if (isEmail) {
       const email = normalize(raw)
       if (!EMAIL_REGEX.test(email)) {
-        return NextResponse.json(
+        return publicJson(
           { error: 'Ingresá un correo electrónico válido.' },
           { status: 400 }
         )
@@ -34,7 +43,7 @@ export async function POST(request: Request) {
     } else {
       const dni = raw.replace(/[.\s-]/g, '')
       if (!/^\d{6,10}$/.test(dni)) {
-        return NextResponse.json(
+        return publicJson(
           { error: 'Ingresá un DNI válido (6 a 10 números) o un correo electrónico.' },
           { status: 400 }
         )
@@ -53,13 +62,13 @@ export async function POST(request: Request) {
     })
 
     if (!inscription) {
-      return NextResponse.json(
-        { error: 'No encontramos una inscripción con los datos ingresados.' },
+      return publicJson(
+        { error: 'No hay registros con los datos ingresados.' },
         { status: 404 }
       )
     }
 
-    return NextResponse.json({
+    return publicJson({
       inscription: {
         name: inscription.name,
         status: inscription.status,
@@ -69,7 +78,7 @@ export async function POST(request: Request) {
     })
   } catch (error) {
     console.error('Error consulting inscription:', error)
-    return NextResponse.json(
+    return publicJson(
       { error: 'No se pudo consultar la inscripción. Intentá de nuevo.' },
       { status: 500 }
     )
