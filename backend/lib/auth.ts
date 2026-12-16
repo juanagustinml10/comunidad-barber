@@ -9,7 +9,7 @@
 // Luego pegá el resultado en ADMIN_PASSWORD_HASH dentro de .env.
 import { scryptSync, timingSafeEqual } from 'crypto'
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@jornadabarbieria.com'
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@jornadabarberia.com'
 const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || ''
 const ADMIN_PASSWORD_FALLBACK = process.env.ADMIN_PASSWORD || ''
 
